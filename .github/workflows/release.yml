@@ -1,0 +1,44 @@
+name: release
+
+# Publish to PyPI when a version tag (v0.1.0) is pushed. Trusted
+# publishing: PyPI trusts this workflow in this repository, so no token
+# or password is stored anywhere. One-time setup on pypi.org: add a
+# pending publisher for project "qbf", owner EdBie-org, repository qbf,
+# workflow release.yml, environment pypi.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run pytest -q
+      - name: The tag must match the package version
+        run: |
+          version=$(uv run python -c "import qbf; print(qbf.__version__)")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "::error::tag $GITHUB_REF_NAME but package version $version"; exit 1; }
+      - run: uv build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: [build]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

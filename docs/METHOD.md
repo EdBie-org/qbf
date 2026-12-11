@@ -12,7 +12,7 @@ answer is wrong, keep it, explain the problem in the `editorial`, and
 flag it for a person to decide.
 
 Requirements: Python 3.10+, poppler (`pdftotext`, `pdftoppm`,
-`pdfimages`, `pdfinfo`), and `pip install ".[tools]"` from a checkout (Pillow, NumPy)
+`pdfimages`, `pdfinfo`), and `pip install "qbf[tools]"` (Pillow, NumPy)
 for the figure tools. No OCR model is needed.
 
 ## 1. Fetch
