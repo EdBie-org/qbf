@@ -59,7 +59,7 @@ and `long_answer`. Text is Markdown with TeX maths in `$…$`.
 ## The `qbf` command
 
 ```sh
-pip install qbf            # or: uv tool install qbf
+pip install .              # from a checkout of this repository
 
 qbf validate physics.qbf
 qbf info physics.qbf
