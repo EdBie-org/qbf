@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qbf:schema:manifest:1.0",
+  "title": "QBF 1.0 manifest.json",
+  "type": "object",
+  "required": ["format", "version", "title"],
+  "properties": {
+    "format": { "const": "qbf" },
+    "version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "description": { "type": "string" },
+    "language": { "type": "string", "minLength": 2, "maxLength": 35 },
+    "exam": { "type": "string" },
+    "licence": { "type": "string" },
+    "source": {
+      "type": "object",
+      "properties": { "name": { "type": "string" }, "url": { "type": "string" } },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "generator": {
+      "type": "object",
+      "required": ["name"],
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" } },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "created": { "type": "string", "format": "date-time" },
+    "question_count": { "type": "integer", "minimum": 1 }
+  },
+  "patternProperties": { "^x-": true },
+  "additionalProperties": false
+}
